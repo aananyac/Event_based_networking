@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile — EventSocial{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h2 class="mb-4">Edit Profile</h2>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" value="{{ profile_user.NAME }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" value="{{ profile_user.EMAIL }}" disabled>
+            <div class="form-text">Email cannot be changed.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Address</label>
+            <input type="text" name="address" class="form-control" value="{{ profile_user.ADDRESS or '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Age</label>
+            <input type="number" name="age" class="form-control" min="1" max="120"
+                   value="{{ profile_user.AGE or '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Bio</label>
+            <textarea name="bio" class="form-control" rows="3">{{ profile_user.BIO or '' }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <a href="{{ url_for('users.profile', user_id=profile_user.USER_ID) }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

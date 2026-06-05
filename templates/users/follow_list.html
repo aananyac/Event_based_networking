@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ list_type|title }} — {{ profile_user.full_name }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-4">
+  <a href="{{ url_for('users.profile', user_id=profile_user.id) }}">{{ profile_user.full_name }}</a>
+  &mdash; {{ list_type|title }}
+</h1>
+<div class="list-group">
+  {% for u in users_list %}
+  <a href="{{ url_for('users.profile', user_id=u.id) }}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+    <img src="{{ url_for('static', filename='uploads/' + u.avatar_url) if u.avatar_url != 'default-avatar.png' else 'https://ui-avatars.com/api/?name=' + u.full_name|urlencode + '&size=48' }}"
+         class="rounded-circle" width="48" height="48" alt="">
+    <div>
+      <strong>{{ u.full_name }}</strong>
+      <div class="text-muted small">@{{ u.username }}</div>
+    </div>
+  </a>
+  {% else %}
+  <div class="list-group-item text-muted">No users to show.</div>
+  {% endfor %}
+</div>
+{% endblock %}

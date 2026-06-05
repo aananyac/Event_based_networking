@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel — EventSocial{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4"><i class="bi bi-shield-lock"></i> Admin Dashboard</h1>
+<div class="row mb-4">
+  <div class="col-md-3"><div class="card stat-card p-3 text-center"><h3>{{ stats.total_users }}</h3><small>Total Users</small></div></div>
+  <div class="col-md-3"><div class="card stat-card p-3 text-center"><h3>{{ stats.active_users }}</h3><small>Active Users</small></div></div>
+  <div class="col-md-3"><div class="card stat-card p-3 text-center"><h3>{{ stats.total_events }}</h3><small>Events</small></div></div>
+  <div class="col-md-3"><div class="card stat-card p-3 text-center"><h3>{{ stats.total_rsvps }}</h3><small>RSVPs</small></div></div>
+</div>
+<div class="mb-3">
+  <a href="{{ url_for('admin.users_list') }}" class="btn btn-outline-primary me-2">Manage Users</a>
+  <a href="{{ url_for('admin.events_list') }}" class="btn btn-outline-primary">Manage Events</a>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <h2 class="h6">Recent Users</h2>
+    <div class="table-responsive">
+      <table class="table table-sm table-striped">
+        <thead><tr><th>User</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for u in recent_users %}
+          <tr>
+            <td>{{ u.username }}</td>
+            <td>{% if u.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Inactive</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <h2 class="h6">Recent Events</h2>
+    <div class="table-responsive">
+      <table class="table table-sm table-striped">
+        <thead><tr><th>Title</th><th>By</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for e in recent_events %}
+          <tr>
+            <td><a href="{{ url_for('events.detail', event_id=e.id) }}">{{ e.title }}</a></td>
+            <td>{{ e.username }}</td>
+            <td>{{ e.event_date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+-- Reference SQL queries for the college DBMS schema
+
+-- ============ USERS ============
+-- Sign up
+-- INSERT INTO USERS (NAME, EMAIL, ADDRESS, AGE, BIO) VALUES (%s, %s, %s, %s, %s);
+
+-- Login
+-- SELECT USER_ID, NAME, EMAIL FROM USERS WHERE EMAIL = %s;
+
+-- Profile
+-- SELECT USER_ID, NAME, EMAIL, ADDRESS, AGE, BIO FROM USERS WHERE USER_ID = %s;
+
+-- Update profile
+-- UPDATE USERS SET NAME=%s, ADDRESS=%s, AGE=%s, BIO=%s WHERE USER_ID=%s;
+
+-- ============ VENUE ============
+-- List venues
+-- SELECT VENUE_ID, VENUE_NAME, VENUE_ADDRESS FROM VENUE ORDER BY VENUE_NAME;
+
+-- Add venue
+-- INSERT INTO VENUE (VENUE_NAME, VENUE_ADDRESS) VALUES (%s, %s);
+
+-- ============ EVENTS ============
+-- Create event
+-- INSERT INTO EVENTS (EVENT_NAME, LOCATION, EVENT_TYPE, DATE, VENUE_ID)
+-- VALUES (%s, %s, %s, %s, %s);
+
+-- Event details with venue and RSVP counts
+-- SELECT e.*, v.VENUE_NAME, v.VENUE_ADDRESS,
+--   (SELECT COUNT(*) FROM EVENT_PARTICIPATION ep WHERE ep.EVENT_ID = e.EVENT_ID AND ep.RSVP_STATUS = 'Going') AS going_count,
+--   (SELECT COUNT(*) FROM EVENT_PARTICIPATION ep WHERE ep.EVENT_ID = e.EVENT_ID AND ep.RSVP_STATUS = 'Maybe') AS maybe_count
+-- FROM EVENTS e
+-- LEFT JOIN VENUE v ON e.VENUE_ID = v.VENUE_ID
+-- WHERE e.EVENT_ID = %s;
+
+-- Search events
+-- SELECT e.*, v.VENUE_NAME,
+--   (SELECT COUNT(*) FROM EVENT_PARTICIPATION ep WHERE ep.EVENT_ID = e.EVENT_ID AND ep.RSVP_STATUS = 'Going') AS going_count
+-- FROM EVENTS e
+-- LEFT JOIN VENUE v ON e.VENUE_ID = v.VENUE_ID
+-- WHERE e.EVENT_NAME LIKE %s OR e.LOCATION LIKE %s OR e.EVENT_TYPE LIKE %s
+-- ORDER BY e.DATE ASC;
+
+-- ============ RSVP (EVENT_PARTICIPATION) ============
+-- Upsert RSVP
+-- INSERT INTO EVENT_PARTICIPATION (SCORE, USER_ID, EVENT_ID, ROLE_ID, RSVP_STATUS)
+-- VALUES (NULL, %s, %s, %s, %s)
+-- ON DUPLICATE KEY UPDATE RSVP_STATUS = VALUES(RSVP_STATUS), ROLE_ID = VALUES(ROLE_ID);
+
+-- User's RSVP for an event
+-- SELECT RSVP_STATUS, ROLE_ID FROM EVENT_PARTICIPATION WHERE USER_ID = %s AND EVENT_ID = %s;
+
+-- Participants with roles
+-- SELECT u.USER_ID, u.NAME, u.EMAIL, ep.RSVP_STATUS, ep.SCORE, r.RNAME
+-- FROM EVENT_PARTICIPATION ep
+-- JOIN USERS u ON ep.USER_ID = u.USER_ID
+-- JOIN ROLE r ON ep.ROLE_ID = r.ROLE_ID
+-- WHERE ep.EVENT_ID = %s
+-- ORDER BY FIELD(ep.RSVP_STATUS, 'Going', 'Maybe', 'Not Going'), u.NAME;
+
+-- ============ ROLE ============
+-- List roles
+-- SELECT ROLE_ID, RNAME, DESCRIPTION FROM ROLE ORDER BY ROLE_ID;

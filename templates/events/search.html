@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Search Events — EventSocial{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Search Events</h1>
+<form class="row g-3 mb-4" method="get" action="{{ url_for('events.search') }}">
+  <div class="col-md-5">
+    <input type="text" name="q" class="form-control" placeholder="Event name or location..." value="{{ q }}">
+  </div>
+  <div class="col-md-5">
+    <select name="event_type" class="form-select">
+      <option value="">All types</option>
+      {% for t in ['General', 'Music', 'Tech', 'Sports', 'Cultural', 'Workshop', 'Seminar', 'Other'] %}
+      <option value="{{ t }}" {% if event_type == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-primary w-100">Search</button>
+  </div>
+</form>
+
+<div class="row">
+  {% for event in events %}
+    {% include 'partials/event_card.html' %}
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-secondary">No events found. Try different keywords.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

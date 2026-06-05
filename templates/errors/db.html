@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Database Error — EventSocial{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="alert alert-danger">
+      <h4 class="alert-heading">Database connection failed</h4>
+      <p>{{ message }}</p>
+      <hr>
+      <p class="mb-0 small">
+        <strong>Fix:</strong> Edit <code>.env</code> in the project folder and set
+        <code>MYSQL_USER</code>, <code>MYSQL_PASSWORD</code>, and <code>MYSQL_DATABASE</code>
+        to match your MySQL login (the same password you use with <code>mysql -u root -p</code>).
+        Then restart the app: <code>python run.py</code>
+      </p>
+      {% if code == 1045 %}
+      <p class="mt-2 mb-0 small text-muted">
+        Tip: If you copied <code>.env.example</code>, replace <code>your_mysql_password</code>
+        with your real MySQL password. If you exported variables in the terminal, run
+        <code>unset MYSQL_PASSWORD</code> or open a new terminal.
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

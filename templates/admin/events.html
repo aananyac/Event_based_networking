@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Manage Events — Admin{% endblock %}
+{% block content %}
+<h1 class="h4 mb-4">Manage Events</h1>
+<a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back</a>
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead>
+      <tr><th>ID</th><th>Title</th><th>Creator</th><th>Date</th><th>RSVPs</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td><a href="{{ url_for('events.detail', event_id=e.id) }}">{{ e.title }}</a></td>
+        <td>{{ e.username }}</td>
+        <td>{{ e.event_date }}</td>
+        <td>{{ e.rsvp_count }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.delete_event', event_id=e.id) }}"
+                onsubmit="return confirm('Delete this event?');">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile_user.NAME }} — EventSocial{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <div class="card shadow p-4">
+      <h2 class="h4">{{ profile_user.NAME }}</h2>
+      <p class="text-muted">{{ profile_user.EMAIL }}</p>
+      {% if profile_user.ADDRESS %}<p><i class="bi bi-geo-alt"></i> {{ profile_user.ADDRESS }}</p>{% endif %}
+      {% if profile_user.AGE %}<p><i class="bi bi-person"></i> Age: {{ profile_user.AGE }}</p>{% endif %}
+      {% if profile_user.BIO %}<p class="small">{{ profile_user.BIO }}</p>{% endif %}
+      <p class="small text-muted">{{ stats.events_attending }} events attending (Going)</p>
+      {% if is_self %}
+      <a href="{{ url_for('users.edit_profile', user_id=profile_user.USER_ID) }}" class="btn btn-outline-primary btn-sm">Edit Profile</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-8">
+    <h3 class="h5 mb-3">Event Participations</h3>
+    <div class="table-responsive">
+      <table class="table table-hover bg-white shadow-sm rounded">
+        <thead><tr><th>Event</th><th>Date</th><th>Type</th><th>Role</th><th>RSVP</th></tr></thead>
+        <tbody>
+          {% for p in participations %}
+          <tr>
+            <td><a href="{{ url_for('events.detail', event_id=p.EVENT_ID) }}">{{ p.EVENT_NAME }}</a></td>
+            <td>{{ p.DATE }}</td>
+            <td>{{ p.EVENT_TYPE }}</td>
+            <td>{{ p.RNAME }}</td>
+            <td>{{ p.RSVP_STATUS }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-muted">No event participations yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

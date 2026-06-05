@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if event else 'Create' }} Event — EventSocial{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h2 class="mb-4">{{ 'Edit' if event else 'Create' }} Event</h2>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Event Name *</label>
+            <input type="text" name="event_name" class="form-control"
+                   value="{{ event.EVENT_NAME if event else '' }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" name="location" class="form-control"
+                   value="{{ event.LOCATION if event else '' }}">
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Event Type</label>
+              <select name="event_type" class="form-select">
+                {% for t in ['General', 'Music', 'Tech', 'Sports', 'Cultural', 'Workshop', 'Seminar', 'Other'] %}
+                <option value="{{ t }}" {% if event and event.EVENT_TYPE == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Date *</label>
+              <input type="date" name="date" class="form-control"
+                     value="{{ event.DATE if event else '' }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Venue</label>
+              <select name="venue_id" class="form-select">
+                <option value="">-- Select venue --</option>
+                {% for v in venues %}
+                <option value="{{ v.VENUE_ID }}" {% if event and event.VENUE_ID == v.VENUE_ID %}selected{% endif %}>
+                  {{ v.VENUE_NAME }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          {% if not venues %}
+          <div class="alert alert-warning small">
+            No venues yet. <a href="{{ url_for('venues.create') }}">Add a venue</a> first.
+          </div>
+          {% endif %}
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save Event</button>
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}EventSocial — Discover Events{% endblock %}
+{% block content %}
+<section class="hero text-center py-5 mb-4 rounded-4">
+  <h1 class="display-4 fw-bold">Discover &amp; Share Events</h1>
+  <p class="lead text-muted">Connect with friends, RSVP to events, and build your social calendar.</p>
+  <div class="mt-4">
+    <a href="{{ url_for('auth.signup') }}" class="btn btn-primary btn-lg me-2">Get Started</a>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">Login</a>
+  </div>
+</section>
+
+<h2 class="h4 mb-3">Upcoming Public Events</h2>
+<div class="row">
+  {% for event in events %}
+    {% include 'partials/event_card.html' %}
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-info">No upcoming events yet. Sign up and create the first one!</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

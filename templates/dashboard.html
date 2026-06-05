@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — EventSocial{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col">
+    <h1 class="h3">Welcome, {{ current_user_name }}!</h1>
+    <p class="text-muted">Browse events and manage your RSVPs</p>
+  </div>
+  <div class="col-auto">
+    <a href="{{ url_for('events.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Event</a>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card stat-card text-center p-3">
+      <h3 class="mb-0">{{ stats.attending }}</h3>
+      <small class="text-muted">Events I'm Going To</small>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card stat-card text-center p-3">
+      <h3 class="mb-0">{{ stats.total_events }}</h3>
+      <small class="text-muted">Total Events</small>
+    </div>
+  </div>
+</div>
+
+{% if my_events %}
+<h2 class="h5 mb-3"><i class="bi bi-check-circle"></i> My Upcoming RSVPs</h2>
+<div class="table-responsive mb-4">
+  <table class="table table-hover bg-white rounded shadow-sm">
+    <thead><tr><th>Event</th><th>Date</th><th>Type</th><th>Role</th><th>RSVP</th></tr></thead>
+    <tbody>
+      {% for e in my_events %}
+      <tr>
+        <td><a href="{{ url_for('events.detail', event_id=e.EVENT_ID) }}">{{ e.EVENT_NAME }}</a></td>
+        <td>{{ e.DATE }}</td>
+        <td>{{ e.EVENT_TYPE }}</td>
+        <td>{{ e.RNAME }}</td>
+        <td><span class="badge bg-success">{{ e.RSVP_STATUS }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<h2 class="h5 mb-3"><i class="bi bi-calendar-event"></i> Upcoming Events</h2>
+<div class="row">
+  {% for event in events %}
+    {% include 'partials/event_card.html' %}
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-secondary">No upcoming events. <a href="{{ url_for('events.create') }}">Create one!</a></div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
